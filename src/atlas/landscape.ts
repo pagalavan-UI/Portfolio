@@ -1,10 +1,36 @@
 import { AfterViewInit, Component, ElementRef, inject } from '@angular/core';
 
-@Component({selector: 'app-landscape', template: '<canvas width="800" height="360" aria-hidden="true"></canvas>', styles: [':host,canvas{display:block;width:100%;height:100%} canvas{object-fit:cover;image-rendering:pixelated}']})
+@Component({
+  selector: 'app-landscape',
+  template: `
+    <div class="sky"><canvas width="800" height="360"></canvas></div>
+    <div class="aurora"></div>
+    <div class="meteor"></div>
+    @for (layer of layers; track layer) {
+      <div class="ridge" [style.--depth]="layer + 1">
+        <canvas width="800" height="360"></canvas>
+      </div>
+    }
+    <div class="lights">
+      @for (light of lanterns; track $index) {
+        <i [style.left.%]="light.x" [style.top.%]="light.y"
+           [style.--delay]="light.delay + 's'" [style.--size]="light.size + 'px'"></i>
+      }
+    </div>`,
+  host: {'aria-hidden': 'true'},
+  styleUrl: './landscape.css'
+})
 export class Landscape implements AfterViewInit {
   private readonly host = inject(ElementRef<HTMLElement>);
+  readonly layers = [0, 1, 2, 3, 4];
+  readonly lanterns = Array.from({length: 13}, (_, i) => ({
+    x: 43 + (i * 17) % 54, y: 24 + (i * 13) % 62,
+    delay: -i * 2.3, size: 3 + (i * 7) % 11
+  }));
+
   ngAfterViewInit() {
-    const ctx = this.host.nativeElement.querySelector('canvas')!.getContext('2d');
+    const canvases = this.host.nativeElement.querySelectorAll('canvas');
+    let ctx = canvases[0].getContext('2d');
     if (!ctx) return;
     let seed = 81;
     const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -24,6 +50,7 @@ export class Landscape implements AfterViewInit {
     ctx.arc(625, 165, 38, 0, Math.PI * 2);
     ctx.fill();
     for (let layer = 0; layer < 4; layer++) {
+      ctx = canvases[layer + 1].getContext('2d')!;
       ctx.fillStyle = ['#706583','#4c546f','#284457','#112e3b'][layer];
       ctx.beginPath();
       ctx.moveTo(0, 360);
@@ -34,6 +61,7 @@ export class Landscape implements AfterViewInit {
       ctx.lineTo(805, 360);
       ctx.fill();
     }
+    ctx = canvases[5].getContext('2d')!;
     for (let x = -8; x < 810; x += 3 + random() * 5) {
       const ground = 345 - 17 * Math.cos(x / 100);
       const height = 15 + random() * 32 + 15 * Math.cos(x / 100);

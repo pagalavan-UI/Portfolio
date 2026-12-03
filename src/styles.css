@@ -39,3 +39,22 @@ h3{font-size:clamp(1.6rem,3vw,2.7rem);margin:.45rem 0}
 footer{border-top:1px solid var(--line);font-size:.85rem}
 @media(max-width:650px){.projects article,.lower{grid-template-columns:1fr}.hero:after{background:linear-gradient(90deg,#0a1727c9,#0a172744)}.paths a{padding:.75rem .5rem}.paths small{font-size:.65rem}header.wrap{gap:.4rem}.mode{padding:.4rem}.hero app-landscape canvas{object-position:63% center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.hero:after { pointer-events:none; }
+.motion-control { position:absolute; right:5%; bottom:1rem; padding:.45rem .8rem; color:#fff4df; background:#10222ce0; border:1px solid #83908a; border-radius:2rem; }
+@media(prefers-reduced-motion:no-preference) {
+  .hero-copy > * { animation: arrive .8s cubic-bezier(.2,.8,.2,1) backwards; }
+  .hero-copy h1 { animation-delay:.08s; }
+  .hero-copy .role { animation-delay:.16s; }
+  .hero-copy .actions { animation-delay:.24s; }
+  .paths a, .art img, .keys button { transition:background-color .25s, transform .35s; }
+  .paths a:hover { background:var(--bg); }
+  .art:hover img, .art:focus-visible img { transform:scale(1.05); }
+  .keys button:hover { transform:translateY(-2px); }
+  @supports (animation-timeline:view()) {
+    .projects article { animation: arrive linear both; animation-timeline:view(); animation-range:entry 0% entry 70%; }
+  }
+}
+@keyframes arrive { from { opacity:.1; transform:translateY(28px); } to { opacity:1; transform:none; } }
+.motion-paused .projects article { animation:none; }
+@media(prefers-reduced-motion:reduce) { .motion-control { display:none; } }

@@ -20,6 +20,14 @@ export class Journal {
   ];
   readonly tool = signal(this.tools[0]);
   readonly light = signal(localStorage.getItem('atlas-theme') === 'light');
+  readonly paused = signal(false);
+
+  moveScene(event: PointerEvent, hero: HTMLElement) {
+    if (event.pointerType !== 'mouse' || this.paused() || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const bounds = hero.getBoundingClientRect();
+    hero.style.setProperty('--pan', ((event.clientX - bounds.left) / bounds.width - 0.5) * 5 + 'px');
+  }
+
   readonly sending = signal(false);
   readonly status = signal('');
   toggleTheme() { this.light.update(value => !value); localStorage.setItem('atlas-theme', this.light() ? 'light' : 'dark'); }

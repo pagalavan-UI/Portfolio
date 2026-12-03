@@ -1,0 +1,20 @@
+:host { display: block; overflow: hidden; background: #171b37; }
+.sky, .ridge, .aurora, .lights { position: absolute; inset: 0; pointer-events: none; }
+canvas { width: 100%; height: 100%; display: block; object-fit: cover; image-rendering: pixelated; }
+.ridge { inset: -2% -3%; transform: translateX(calc(var(--pan, 0px) * var(--depth))); transition: transform .7s ease-out; }
+.aurora {
+  inset: -30% -10% 21%;
+  opacity: .65;
+  background: repeating-linear-gradient(108deg, transparent 1%, #83ffcc30 5%, transparent 11%, #9290ff40 18%, transparent 25%), linear-gradient(175deg,transparent 45%,#79f7d84d 60%,transparent 76%);
+  mask-image: radial-gradient(ellipse at 66% 47%, black, transparent 68%);
+  filter: blur(9px);
+  animation: northern-lights 8s ease-in-out infinite alternate;
+}
+.meteor { position:absolute; left:70%; top:13%; height:2px; width:90px; background:linear-gradient(90deg, transparent, #ffdfad); transform-origin:right; animation:meteor 7s linear infinite; }
+.lights i { position:absolute; width:var(--size); height:calc(var(--size) * 1.24); border-radius:33% 33% 45% 45%; background: radial-gradient(ellipse at 50% 78%,#fff7b3 12%,#ffc36a 36%,#e66c45 75%); box-shadow:0 0 12px #ff9b5e99; animation:rise 12s ease-in-out infinite; animation-delay:var(--delay); }
+@keyframes northern-lights { from {transform:translate(-4%,0) skewX(-12deg)} to {transform:translate(7%,7%) skewX(14deg)} }
+@keyframes meteor { 0%,72%,100% {opacity:0;transform:translate(0,0) rotate(28deg) scaleX(.2)} 73% {opacity:1} 82% {opacity:0;transform:translate(210px,110px) rotate(28deg) scaleX(1)} }
+@keyframes rise { 0% {opacity:0; transform:translate(0,50px) rotate(-8deg)} 14%,75% {opacity:.94} 100% {opacity:0; transform:translate(35px,-95px) rotate(9deg)} }
+:host-context(.motion-paused) .lights i, :host-context(.motion-paused) .aurora, :host-context(.motion-paused) .meteor { animation-play-state:paused; }
+@media(prefers-reduced-motion:reduce) { .aurora, .meteor, .ridge, .lights i { animation:none; transition:none; } .meteor {display:none} }
+@media(max-width:650px) { canvas { object-position:63% center; } }
