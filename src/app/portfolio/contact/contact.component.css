@@ -281,3 +281,11 @@
     width: 100%;
   }
 }
+.contact-section.embedded { padding: 0; border-top: 0; }
+.embedded .container { padding: 0; }
+.embedded .contact-grid { grid-template-columns: minmax(0, 1fr); }
+.embedded .form-header { display: none; }
+.embedded .editorial-form { padding: clamp(1rem, 3vw, 1.75rem); }
+.embedded .form-field label { color: var(--text-secondary); }
+.embedded .form-field input, .embedded .form-field textarea { min-width: 0; }
+button.fallback-link { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }

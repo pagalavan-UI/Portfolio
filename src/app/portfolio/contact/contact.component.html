@@ -1,8 +1,8 @@
-<section class="contact-section" id="contact">
+<section class="contact-section" [class.embedded]="embedded" [attr.id]="embedded ? null : 'contact'">
   <div class="container">
 
     <!-- Heroic Editorial Header -->
-    <div class="contact-statement-header">
+    <div class="contact-statement-header" *ngIf="!embedded">
       <div class="section-tag mono">INITIATE COLLABORATION</div>
       <h2 class="contact-statement-title">
         Have an idea <span class="dim">worth building?</span>
@@ -18,19 +18,18 @@
       <!-- ── Left: EmailJS Form ── -->
       <div class="contact-form-block">
         <div class="form-header mono">
-          <span>// DISPATCH TRANSMISSION</span>
-          <span>EMAILJS POWERED</span>
+          <span>Send a message</span>
         </div>
 
         <form class="editorial-form" [formGroup]="contactForm" (ngSubmit)="onSubmit()">
           
           <div class="form-row">
             <div class="form-field">
-              <label for="name" class="mono">01 // YOUR NAME</label>
+              <label for="name" class="mono">Name</label>
               <input 
                 id="name" 
                 type="text" 
-                placeholder="e.g. Alex Mercer"
+                autocomplete="name"
                 formControlName="name"
                 [class.invalid]="contactForm.get('name')?.invalid && contactForm.get('name')?.touched"
               />
@@ -40,11 +39,11 @@
             </div>
 
             <div class="form-field">
-              <label for="email" class="mono">02 // EMAIL ADDRESS</label>
+              <label for="email" class="mono">Email</label>
               <input 
                 id="email" 
                 type="email" 
-                placeholder="e.g. alex@company.com"
+                autocomplete="email"
                 formControlName="email"
                 [class.invalid]="contactForm.get('email')?.invalid && contactForm.get('email')?.touched"
               />
@@ -55,7 +54,7 @@
           </div>
 
           <div class="form-field">
-            <label for="subject" class="mono">03 // SUBJECT</label>
+            <label for="subject" class="mono">Subject</label>
             <input 
               id="subject" 
               type="text" 
@@ -63,10 +62,11 @@
               formControlName="subject"
               [class.invalid]="contactForm.get('subject')?.invalid && contactForm.get('subject')?.touched"
             />
+            <span class="field-error mono" *ngIf="contactForm.get('subject')?.invalid && contactForm.get('subject')?.touched">Subject is required</span>
           </div>
 
           <div class="form-field">
-            <label for="message" class="mono">04 // MESSAGE</label>
+            <label for="message" class="mono">Message</label>
             <textarea 
               id="message" 
               rows="5" 
@@ -81,20 +81,20 @@
 
           <div class="form-footer">
             <button type="submit" class="btn btn-primary" [disabled]="isSubmitting">
-              <span *ngIf="!isSubmitting">Transmit Message</span>
-              <span *ngIf="isSubmitting">Transmitting...</span>
+              <span *ngIf="!isSubmitting">Send message</span>
+              <span *ngIf="isSubmitting">Sending…</span>
               <svg *ngIf="!isSubmitting" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <line x1="22" y1="2" x2="11" y2="13"></line>
                 <polygon points="22 2 15 22 11 13 2 9"></polygon>
               </svg>
             </button>
 
-            <div class="status-toast success mono" *ngIf="submitSuccess">
+            <div class="status-toast success mono" role="status" *ngIf="submitSuccess">
               <span class="toast-dot"></span> Message successfully delivered!
             </div>
 
-            <div class="status-toast error mono" *ngIf="submitError">
-              <span class="toast-dot"></span> Message prepared in your email client. <a class="fallback-link" (click)="openDirectEmail()">Click here to send directly</a>
+            <div class="status-toast error mono" role="alert" *ngIf="submitError">
+              <span class="toast-dot"></span> Message prepared in your email client. <button type="button" class="fallback-link" (click)="openDirectEmail()">Open email app</button>
             </div>
           </div>
 
@@ -102,7 +102,7 @@
       </div>
 
       <!-- ── Right: Direct Coordinates & Status ── -->
-      <div class="contact-coordinates-block">
+      <div class="contact-coordinates-block" *ngIf="!embedded">
         
         <div class="coords-ledger">
           <div class="ledger-header mono">// DIRECT CHANNELS</div>

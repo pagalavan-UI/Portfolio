@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ElementRef } from '@angular/core';
+import { Component, AfterViewInit, ElementRef, Input } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AnimationService } from '../../services/animation.service';
 import emailjs from '@emailjs/browser';
@@ -9,6 +9,8 @@ import emailjs from '@emailjs/browser';
   styleUrls: ['./contact.component.css']
 })
 export class ContactComponent implements AfterViewInit {
+
+  @Input() embedded = false;
 
   contactForm: FormGroup;
   isSubmitting = false;

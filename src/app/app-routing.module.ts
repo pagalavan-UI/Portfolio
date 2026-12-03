@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { HomeComponent } from './home/home.component';
-import { PortfolioComponent } from './portfolio/portfolio.component';
 import { HeaderComponent } from './portfolio/header/header.component';
 import { AboutComponent } from './portfolio/about/about.component';
 import { ProjectComponent } from './portfolio/project/project.component';
@@ -23,7 +22,8 @@ const routes: Routes = [
   },
   {
     path: 'portfolio',
-    component: PortfolioComponent
+    redirectTo: 'portfolio/header',
+    pathMatch: 'full'
   },
   {
     path: 'portfolio/header',
@@ -65,7 +65,11 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [RouterModule.forRoot(routes, {
+    anchorScrolling: 'enabled',
+    scrollPositionRestoration: 'enabled',
+    scrollOffset: [0, 120]
+  })],
   exports: [RouterModule]
 })
 export class AppRoutingModule { }
