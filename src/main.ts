@@ -1,12 +1,13 @@
-import { enableProdMode } from '@angular/core';
-import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+import { Component } from '@angular/core';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { provideRouter, RouterOutlet, withInMemoryScrolling } from '@angular/router';
+import { Journal } from './atlas/journal';
 
-import { AppModule } from './app/app.module';
-import { environment } from './environments/environment';
+@Component({selector: 'app-root', imports: [RouterOutlet], template: '<router-outlet />'})
+class App {}
 
-if (environment.production) {
-  enableProdMode();
-}
-
-platformBrowserDynamic().bootstrapModule(AppModule)
-  .catch(err => console.error(err));
+bootstrapApplication(App, {providers: [provideRouter([
+  {path: 'portfolio/smartdeal', loadComponent: () => import('./app/smartdeal/smartdeal.component').then(m => m.SmartdealComponent)},
+  {path: 'portfolio/mobile', loadComponent: () => import('./app/mobileoverview/mobileoverview.component').then(m => m.MobileoverviewComponent)},
+  {path: '**', component: Journal}
+], withInMemoryScrolling({anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled'}))]}).catch(console.error);
