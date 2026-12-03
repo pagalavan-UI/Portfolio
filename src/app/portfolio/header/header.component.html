@@ -20,9 +20,8 @@
     <section id="home" class="hero" aria-labelledby="portfolio-name">
       <div class="hero-copy">
         <p class="eyebrow"><span class="availability-dot"></span> Open to frontend roles</p>
-        <h1 id="portfolio-name">Pagalavan M<span>.</span></h1>
-        <p class="hero-role">Angular Frontend Developer</p>
-        <p class="intro">I build responsive web applications with Angular and TypeScript, and bring them to Android with Ionic and Capacitor.</p>
+        <h1 id="portfolio-name">Pagalavan M<span>.</span><em>Angular frontend developer</em></h1>
+        <p class="intro">I build interfaces for the web and Android, from shopping carts to inventory and order management.</p>
         <div class="actions">
           <a class="action primary" routerLink="/portfolio/header" fragment="work">Explore my work <span aria-hidden="true">↓</span></a>
           <a class="action" [href]="resume" download>Download résumé</a>
@@ -36,11 +35,11 @@
 
     <section id="work" class="portfolio-section" aria-labelledby="work-title">
       <div class="heading-row">
-        <h2 id="work-title">Selected work<span>.</span></h2>
-        <p>Angular web apps and Android interfaces.</p>
+        <h2 id="work-title">Build log<span>.</span></h2>
+        <p>Selected web and Android projects</p>
       </div>
       <div class="work-grid">
-        <article *ngFor="let project of projects; first as featured" class="case" [class.featured]="featured">
+        <article *ngFor="let project of projects" class="case">
           <div class="case-art" [class.mobile-art]="project.mobile">
             <img [src]="project.image" [alt]="project.alt" loading="lazy">
           </div>
@@ -53,7 +52,7 @@
             </ul>
             <div class="actions">
               <a *ngIf="project.live" class="text-link" [href]="project.live" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a>
-              <a *ngIf="project.route" class="text-link" [routerLink]="project.route">Explore features <span aria-hidden="true">→</span></a>
+              <a *ngIf="project.route" class="text-link" [routerLink]="project.route" [attr.aria-label]="'Explore ' + project.name + ' features'">Explore features <span aria-hidden="true">→</span></a>
             </div>
             <details *ngIf="project.notes">
               <summary>Implementation details</summary>
@@ -87,15 +86,17 @@
       </section>
 
       <section id="skills" class="portfolio-section" aria-labelledby="skills-title">
-        <h2 id="skills-title">Skills<span>.</span></h2>
-        <div class="skill-list">
-          <details *ngFor="let group of skills; first as first" [open]="first">
-            <summary>{{ group.title }}</summary>
-            <div class="skill-content">
-              <p>{{ group.description }}</p>
-              <ul class="tags"><li *ngFor="let skill of group.tools">{{ skill }}</li></ul>
-            </div>
-          </details>
+        <h2 id="skills-title">Toolbox<span>.</span></h2>
+        <div class="toolbox">
+          <div class="tool-keys" role="group" aria-label="Explore technologies">
+            <button *ngFor="let tool of tools" type="button" [attr.aria-pressed]="selectedTool === tool"
+              aria-controls="tool-description" (click)="selectedTool = tool">{{ tool.name }}</button>
+          </div>
+          <div class="tool-description" id="tool-description" aria-live="polite">
+            <h3>{{ selectedTool.name }}</h3>
+            <p>{{ selectedTool.description }}</p>
+          </div>
+          <a class="text-link" routerLink="/portfolio/header" fragment="work">See these tools in my projects <span aria-hidden="true">↑</span></a>
         </div>
       </section>
     </div>

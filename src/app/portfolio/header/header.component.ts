@@ -34,6 +34,7 @@ export class HeaderComponent {
       image: 'assets/product.webp',
       alt: 'Smart Deal Zone product management preview',
       technologies: ['Angular', 'TypeScript', 'REST APIs'],
+      notes: 'Inventory screens let users create and categorize products and track stock across their catalog.',
       route: '/portfolio/smartdeal'
     },
     {
@@ -43,28 +44,24 @@ export class HeaderComponent {
       image: 'assets/mobile.webp',
       alt: 'Preview of the Smart Deal Zone mobile experience',
       technologies: ['Ionic', 'Capacitor', 'Android'],
+      notes: 'Ionic and Capacitor bring business workflows to Android, including stock tracking, order status, and reports.',
       route: '/portfolio/mobile',
       mobile: true
     }
   ];
 
-  readonly skills = [
-    {
-      title: 'Angular & frontend',
-      description: 'Reusable components, reactive state, and responsive interfaces.',
-      tools: ['Angular', 'TypeScript', 'RxJS', 'JavaScript', 'HTML', 'SCSS']
-    },
-    {
-      title: 'Mobile development',
-      description: 'Cross-platform interfaces and Android integration.',
-      tools: ['Ionic', 'Capacitor', 'Android']
-    },
-    {
-      title: 'Integration & delivery',
-      description: 'API integrations, version control, and deployment workflows.',
-      tools: ['REST APIs', 'Swagger', 'Git', 'GitHub', 'CI/CD']
-    }
+  readonly tools = [
+    { name: 'Angular', description: 'I build reusable UI components and responsive screens for storefronts and business workflows.' },
+    { name: 'TypeScript', description: 'I type component inputs, API responses, and application state so changes are easier to maintain.' },
+    { name: 'RxJS', description: 'I use reactive streams to keep UI state in sync, including the Shoe Rack shopping cart.' },
+    { name: 'Ionic', description: 'I use Ionic components to build business interfaces that work well on Android touchscreens.' },
+    { name: 'Capacitor', description: 'I use Capacitor to package web interfaces for Android and connect them to native capabilities.' },
+    { name: 'REST APIs', description: 'I connect frontend screens to application data for workflows such as product and order management.' },
+    { name: 'HTML & SCSS', description: 'I use semantic markup and responsive styles to organize interfaces across screen sizes.' },
+    { name: 'Git', description: 'I use Git to manage changes and GitHub to share and review project code.' }
   ];
+
+  selectedTool = this.tools[0];
 
   @HostListener('window:scroll')
   updateActiveSection(): void {
