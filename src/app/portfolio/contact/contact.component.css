@@ -258,14 +258,14 @@
 /* ── Responsive ── */
 @media (max-width: 1024px) {
   .contact-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 3rem;
   }
 }
 
 @media (max-width: 600px) {
   .form-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .editorial-form {
     padding: 1.5rem 1.25rem;

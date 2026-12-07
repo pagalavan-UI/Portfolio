@@ -1,127 +1,70 @@
-<div class="bg-container">
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-</div>
-<div class="grid-overlay"></div>
+<main class="mobile-case">
+  <nav class="mobile-nav mobile-container" aria-label="Case study navigation">
+    <a routerLink="/portfolio/header"><span aria-hidden="true">←</span> Portfolio</a>
+    <a routerLink="/portfolio/smartdeal">Web platform <span aria-hidden="true">↗</span></a>
+  </nav>
 
-<section class="hero-section">
-    <div class="professional-badge">Professional Portfolio</div>
-    <div class="container">
-        <div class="hero-content scroll-reveal">
-            <h1>Business Automation Platform</h1>
-            <p>Enterprise-grade solutions for modern business productivity.</p>
-        </div>
+  <header class="mobile-hero">
+    <div class="mobile-container mobile-hero-grid">
+      <div>
+        <p class="mobile-kicker">Smart Deal Zone · Android companion</p>
+        <h1>From checkout<br><em>to doorstep.</em></h1>
+        <p class="mobile-lead">A mobile companion for browsing products, paying for an order, and following it through delivery.</p>
+        <button class="mobile-button" type="button" (click)="workflow.scrollIntoView()">
+          Explore the flow <span aria-hidden="true">↓</span>
+        </button>
+      </div>
+      <figure class="mobile-cover">
+        <img src="assets/work-mobile-hero.webp" alt="Illustration of two phones showing product browsing and order tracking"
+          width="727" height="824" fetchpriority="high">
+      </figure>
     </div>
-</section>
+  </header>
 
-<section class="project-features">
-    <div class="container">
-        <div class="section-header scroll-reveal">
-            <h2>Core Modules</h2>
-            <p>Explore the powerful features that drive efficiency.</p>
+  <div class="mobile-container">
+    <dl class="mobile-facts">
+      <div><dt>Platform</dt><dd>Android</dd></div>
+      <div><dt>App framework</dt><dd>Ionic · Capacitor</dd></div>
+      <div><dt>Payments</dt><dd>Razorpay</dd></div>
+    </dl>
+
+    <section #workflow class="mobile-workflow" aria-labelledby="flow-title">
+      <h2 id="flow-title">How an order moves</h2>
+      <div class="mobile-switch" role="group" aria-label="Order steps">
+        <button *ngFor="let step of workflows" type="button" aria-controls="mobile-flow-preview"
+          [attr.aria-pressed]="activeWorkflow === step" (click)="activeWorkflow = step">{{ step.label }}</button>
+      </div>
+      <article id="mobile-flow-preview" class="mobile-preview" aria-live="polite" aria-atomic="true">
+        <div class="mobile-preview-copy">
+          <h3>{{ activeWorkflow.title }}</h3>
+          <p>{{ activeWorkflow.description }}</p>
         </div>
-
-        <div class="features-grid">
-            <!-- Feature 1: Inventory -->
-            <div class="modern-card scroll-reveal">
-                <div class="card-visual">
-                    <img src="/assets/company.png" alt="Inventory Management" class="feature-icon" />
-                </div>
-                <div class="card-content">
-                    <h3>Inventory Control</h3>
-                    <p>Real-time inventory tracking, SKU management, and automated stock alerts.</p>
-                </div>
-            </div>
-
-            <!-- Feature 2: Categories -->
-            <div class="modern-card scroll-reveal">
-                <div class="card-visual">
-                    <img src="/assets/product-list.webp" alt="Smart Categories" class="feature-icon" />
-                </div>
-                <div class="card-content">
-                    <h3>Smart Categories</h3>
-                    <p>Dynamic categorization with multi-tier pricing and recurring billing support.</p>
-                </div>
-            </div>
-
-            <!-- Feature 3: Payments -->
-            <div class="modern-card scroll-reveal">
-                <div class="card-visual">
-                    <img src="/assets/secure-pay.png" alt="Secure Payments" class="feature-icon" />
-                </div>
-                <div class="card-content">
-                    <h3>Secure Payments</h3>
-                    <p>Enterprise-grade RazorPay integration with real-time sales analytics.</p>
-                </div>
-            </div>
-
-            <!-- Feature 4: Tracking -->
-            <div class="modern-card scroll-reveal">
-                <div class="card-visual">
-                    <img src="/assets/order-tracking-3d.png" alt="Order Tracking" class="feature-icon" />
-                </div>
-                <div class="card-content">
-                    <h3>Order Tracking</h3>
-                    <p>Full lifecycle tracking with automated customer notifications.</p>
-                </div>
-            </div>
-
-            <!-- Feature 5: Address -->
-            <div class="modern-card scroll-reveal">
-                <div class="card-visual">
-                    <img src="assets/Address.png" alt="Address Info" class="feature-icon" />
-                </div>
-                <div class="card-content">
-                    <h3>Address Management</h3>
-                    <p>Smart address validation and multiple profile support.</p>
-                </div>
-            </div>
-
-            <!-- Feature 6: Reports -->
-            <div class="modern-card scroll-reveal">
-                <div class="card-visual">
-                    <img src="assets/Ord.png" alt="Order Reports" class="feature-icon" />
-                </div>
-                <div class="card-content">
-                    <h3>Advanced Reports</h3>
-                    <p>Comprehensive insights into sales trends and delivery performance.</p>
-                </div>
-            </div>
+        <div class="mobile-device-stage">
+          <figure class="mobile-device">
+            <figcaption>Workflow preview</figcaption>
+            <h4>{{ activeWorkflow.screen }}</h4>
+            <ol>
+              <li *ngFor="let row of activeWorkflow.rows">
+                <strong>{{ row.title }}</strong>
+                <span>{{ row.detail }}</span>
+              </li>
+            </ol>
+          </figure>
         </div>
-    </div>
-</section>
+      </article>
+    </section>
 
-<section class="community-events">
-    <div class="container">
-        <div class="section-header scroll-reveal">
-            <h2>Community Hub</h2>
-            <p>Connecting people through social engagement and support.</p>
-        </div>
+    <section class="mobile-community" aria-labelledby="community-title">
+      <h2 id="community-title">Community hub</h2>
+      <div class="mobile-community-grid">
+        <article><h3>Blood donation</h3><p>Find nearby donors and send urgent requests.</p></article>
+        <article><h3>Lost &amp; found</h3><p>Report missing items and browse recovery listings.</p></article>
+        <article><h3>Local events</h3><p>Discover community initiatives and follow event updates.</p></article>
+      </div>
+    </section>
 
-        <div class="event-grid">
-            <!-- Blood Donation -->
-            <div class="event-card urgent scroll-reveal">
-                <img src="assets/blood.jpg" alt="Blood Donation" />
-                <h3>Blood Network</h3>
-                <p>Real-time donor matching for emergencies.</p>
-            </div>
-
-            <!-- Lost & Found -->
-            <div class="event-card alert scroll-reveal">
-                <img src="assets/lost.jfif" alt="Lost and Found" />
-                <h3>Lost & Found</h3>
-                <p>AI-powered item recovery and tracking.</p>
-            </div>
-
-            <!-- Events -->
-            <div class="event-card scroll-reveal">
-                <img src="assets/events.png" alt="Community Events" />
-                <h3>Events</h3>
-                <p>Social initiatives and engagement tracking.</p>
-            </div>
-        </div>
-    </div>
-</section>
+    <footer class="mobile-next">
+      <a routerLink="/portfolio/smartdeal">Explore the web platform <span aria-hidden="true">↗</span></a>
+    </footer>
+  </div>
+</main>

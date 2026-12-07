@@ -1,91 +1,60 @@
-<!-- Persistent Scroll-Driven Evolving Canvas -->
-<app-evolving-canvas></app-evolving-canvas>
+<div class="portfolio-site">
+  <main id="main-content">
+    <header class="folio-bar">
+      <button class="folio-name" type="button" (click)="scrollToSection('home')">Pagalavan M.</button>
+      <nav class="paths" aria-label="Portfolio sections">
+        <button type="button" (click)="scrollToSection('work')">Work</button>
+        <button type="button" (click)="scrollToSection('about')">About</button>
+        <button type="button" (click)="scrollToSection('experience')">Experience</button>
+        <button type="button" (click)="scrollToSection('achievements')">Achievements</button>
+      </nav>
+      <button class="folio-contact" type="button" (click)="scrollToSection('contact')">Get in touch <span aria-hidden="true">↗</span></button>
+    </header>
 
-<!-- Custom Cursor (Desktop Only) -->
-<app-custom-cursor></app-custom-cursor>
-
-<!-- Developer Layout Grid Overlay (Easter Egg: 'G') -->
-<app-dev-grid></app-dev-grid>
-
-<!-- Continuous Signature Thread Motif -->
-<div class="signature-thread" aria-hidden="true">
-  <div class="signature-thread-glow" #threadGlow></div>
-</div>
-
-<!-- Minimal Sticky Navigation -->
-<header class="editorial-nav" [class.scrolled]="isScrolled">
-  <div class="container nav-container">
-    
-    <!-- Brand / Name (Smooth return to top) -->
-    <a (click)="scrollToSection('home')" class="nav-brand mono" title="Return to Top">
-      <span class="brand-prefix">//</span>
-      <span class="brand-text">PAGALAVAN</span>
-      <span class="brand-role mono">ENG</span>
-    </a>
-
-    <!-- Center Nav Links -->
-    <nav class="nav-menu" [class.open]="isMenuOpen">
-      <a (click)="scrollToSection('work'); closeMenu()" [class.active]="activeSection === 'work'" class="nav-link mono">
-        <span class="nav-num">01</span> WORK
-      </a>
-      <a (click)="scrollToSection('experience'); closeMenu()" [class.active]="activeSection === 'experience'" class="nav-link mono">
-        <span class="nav-num">02</span> EXPERIENCE
-      </a>
-      <a (click)="scrollToSection('frontend'); closeMenu()" [class.active]="activeSection === 'frontend'" class="nav-link mono">
-        <span class="nav-num">03</span> FRONTEND
-      </a>
-      <a (click)="scrollToSection('mobile'); closeMenu()" [class.active]="activeSection === 'mobile'" class="nav-link mono">
-        <span class="nav-num">04</span> MOBILE
-      </a>
-      <a (click)="scrollToSection('stack'); closeMenu()" [class.active]="activeSection === 'stack'" class="nav-link mono">
-        <span class="nav-num">05</span> STACK
-      </a>
-      <a (click)="scrollToSection('about'); closeMenu()" [class.active]="activeSection === 'about'" class="nav-link mono">
-        <span class="nav-num">06</span> ABOUT
-      </a>
-
-      <!-- Mobile Extras -->
-      <div class="mobile-cv-wrapper">
-        <app-theme-toggle></app-theme-toggle>
-        <button (click)="handleCVDownload($event); closeMenu()" class="btn btn-primary btn-sm">
-          <span>Resume ↗</span>
+    <section id="home" class="portfolio-intro" aria-labelledby="intro">
+      <div class="intro">
+        <div class="intro-copy">
+          <p class="intro-role">Hi, I’m Pagalavan.</p>
+          <h1 id="intro">Building for the browser <em>and beyond.</em></h1>
+          <p class="intro-description">I work on Angular applications at Thanjai Cloud Technologies and bring those experiences to Android with Ionic and Capacitor.</p>
+          <dl class="intro-facts">
+            <div><dt>Focus</dt><dd>Frontend &amp; mobile</dd></div>
+            <div><dt>Based in</dt><dd>Tamil Nadu, India</dd></div>
+          </dl>
+        </div>
+        <figure *ngFor="let clip of heroClips; first as first" class="intro-print"
+          [class.intro-print-first]="first" [class.intro-print-second]="!first">
+          <video class="intro-video" [src]="clip.source" [poster]="clip.poster"
+            autoplay muted playsinline loop preload="metadata"></video>
+          <figcaption>{{ clip.label }}</figcaption>
+        </figure>
+        <button type="button" class="intro-work" (click)="scrollToSection('work')">
+          <span aria-hidden="true">↓</span> Selected work
         </button>
       </div>
-    </nav>
+    </section>
 
-    <!-- Right Side CTA & Theme Switcher -->
-    <div class="nav-right">
-      <!-- Theme Switcher -->
-      <app-theme-toggle></app-theme-toggle>
 
-      <!-- Resume Button -->
-      <button (click)="handleCVDownload($event)" class="btn-cv-nav mono" title="Download Official CV">
-        <span>RESUME</span>
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="7" y1="17" x2="17" y2="7"></line>
-          <polyline points="7 7 17 7 17 17"></polyline>
-        </svg>
-      </button>
-
-      <!-- Mobile Hamburger Toggle -->
-      <button class="nav-toggle" [class.active]="isMenuOpen" (click)="toggleMenu()" aria-label="Toggle Navigation Menu">
-        <span class="bar bar-1"></span>
-        <span class="bar bar-2"></span>
-      </button>
+    <div class="journal">
+      <app-project></app-project>
+      <app-about #about></app-about>
+      <app-experience></app-experience>
+      <app-skills></app-skills>
+      <app-achievements></app-achievements>
     </div>
+  </main>
 
+  <app-footer></app-footer>
+
+  <div class="portfolio-controls">
+    <nav class="path-dock" aria-label="Quick navigation">
+      <button type="button" [attr.aria-current]="activePath === 'life' ? 'location' : null" (click)="scrollToSection('about')">The Life</button>
+      <button type="button" [attr.aria-current]="activePath === 'work' ? 'location' : null" (click)="scrollToSection('work')">The Work</button>
+      <button type="button" [attr.aria-current]="activePath === 'wows' ? 'location' : null" (click)="scrollToSection('achievements')">The Wows</button>
+      <button type="button" [attr.aria-current]="activePath === 'info' ? 'location' : null" (click)="scrollToSection('contact')">The Info</button>
+      <button type="button" class="music-toggle" aria-label="Music" [attr.aria-pressed]="about.musicPlaying" (click)="about.toggleMusic()">
+        <span aria-hidden="true">♫</span>
+      </button>
+    </nav>
   </div>
-</header>
-
-<!-- Main Portfolio Sequence -->
-<main id="main-content">
-  <app-profile id="home"></app-profile>
-  <app-project id="work"></app-project>
-  <app-experience id="experience"></app-experience>
-  <app-skills id="skills"></app-skills>
-  <app-about id="about"></app-about>
-  <app-achievements id="achievements"></app-achievements>
-  <app-contact id="contact"></app-contact>
-</main>
-
-<app-footer id="footer"></app-footer>
+</div>

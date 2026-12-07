@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { CommonModule } from '@angular/common';
+import { SkillCardComponent } from './skill-card/skill-card.component';
 import { SkillsComponent } from './skills.component';
 
 describe('SkillsComponent', () => {
@@ -8,7 +10,8 @@ describe('SkillsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ SkillsComponent ]
+      imports: [CommonModule],
+      declarations: [SkillsComponent, SkillCardComponent]
     })
     .compileComponents();
   });

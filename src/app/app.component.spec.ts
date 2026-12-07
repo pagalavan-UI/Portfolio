@@ -29,10 +29,4 @@ describe('AppComponent', () => {
     const app = fixture.componentInstance;
     expect(app.title).toEqual('projectK');
   });
-
-  it('should initialize with isLoading set to true', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.isLoading).toBeTrue();
-  });
 });

@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ElementRef } from '@angular/core';
+import { Component, AfterViewInit, ElementRef, OnDestroy, ViewChild } from '@angular/core';
 import { AnimationService } from '../../services/animation.service';
 
 @Component({
@@ -6,7 +6,39 @@ import { AnimationService } from '../../services/animation.service';
   templateUrl: './about.component.html',
   styleUrls: ['./about.component.css']
 })
-export class AboutComponent implements AfterViewInit {
+export class AboutComponent implements AfterViewInit, OnDestroy {
+
+  @ViewChild('soundtrack') private soundtrack!: ElementRef<HTMLAudioElement>;
+
+  musicPlaying = false;
+  musicError = '';
+
+  async toggleMusic(): Promise<void> {
+    const audio = this.soundtrack.nativeElement;
+    this.musicError = '';
+    if (!audio.paused) {
+      audio.pause();
+      return;
+    }
+
+    audio.volume = 0.28;
+    try {
+      await audio.play();
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === 'AbortError')) {
+        this.reportMusicError();
+      }
+    }
+  }
+
+  ngOnDestroy(): void {
+    this.soundtrack?.nativeElement.pause();
+  }
+
+  reportMusicError(): void {
+    this.musicPlaying = false;
+    this.musicError = 'Music could not play. Try again.';
+  }
 
   constructor(
     private animationService: AnimationService,
@@ -30,6 +62,24 @@ export class AboutComponent implements AfterViewInit {
     // Stagger stat cards
     const cards = this.el.nativeElement.querySelectorAll('.stat-card');
     if (cards.length) this.animationService.revealStagger(Array.from(cards), 0.1);
+  }
+
+  moveCollage(event: PointerEvent): void {
+    if (event.pointerType !== 'mouse') return;
+
+    const board = event.currentTarget as HTMLElement;
+    const bounds = board.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+
+    board.style.setProperty('--collage-x', `${x * 28}px`);
+    board.style.setProperty('--collage-y', `${y * 22}px`);
+  }
+
+  resetCollage(event: PointerEvent): void {
+    const board = event.currentTarget as HTMLElement;
+    board.style.removeProperty('--collage-x');
+    board.style.removeProperty('--collage-y');
   }
 
   scrollToSection(sectionId: string): void {

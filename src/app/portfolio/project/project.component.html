@@ -1,120 +1,56 @@
-<section class="projects-section" id="work">
-  <div class="container">
-
-    <!-- Section Header -->
-    <div class="section-header">
-      <div class="section-tag mono">PORTFOLIO // PRODUCT CASE STUDIES</div>
-      <h2 class="section-title">
-        Selected <span class="dim">Work</span>
-      </h2>
-      <p class="section-description">
-        A selection of frontend and mobile applications I've designed and developed, engineered for scale, responsiveness, and performance.
-      </p>
+<section class="projects-section" id="work" aria-labelledby="work-title">
+  <div class="container work-container">
+    <div class="work-heading">
+      <h2 id="work-title">Selected work</h2>
     </div>
 
-    <!-- Editorial Showcase Container with Visual Rhythm -->
     <div class="editorial-projects-list">
-
-      <!-- ══════════════════════════════════════════════════════════
-           PROJECT 01: FULLWIDTH SHOWCASE
-           Shoe Rack — Footwear E-Commerce Web Application
-           ══════════════════════════════════════════════════════════ -->
-      <article class="project-showcase-fullwidth" #showcaseCard>
-        
-        <div class="fullwidth-browser-bar">
-          <div class="browser-dots">
-            <span></span><span></span><span></span>
-          </div>
-          <a href="https://shoe-rack-nu.vercel.app/" target="_blank" rel="noopener noreferrer" class="browser-url mono" title="Launch Live Application">
-            https://shoe-rack-nu.vercel.app
-          </a>
-          <div class="browser-live-indicator mono">
-            <span class="live-dot"></span> VERIFIED LIVE DEPLOYMENT
+      <article class="work-row work-row-featured">
+        <div class="work-preview work-preview-store">
+          <img decoding="async" src="assets/work-shoerack-illustration.webp" alt="Illustration of a sneaker beside a shoe shopping app" loading="lazy">
+        </div>
+        <div class="work-card">
+          <p class="work-category">E-commerce · Web</p>
+          <h3>Shoe Rack</h3>
+          <p>A footwear storefront with multi-attribute product filters and a reactive shopping cart.</p>
+          <p class="work-stack">Angular · TypeScript · RxJS</p>
+          <div class="work-actions">
+            <button type="button" class="work-button" (click)="openProjectModal('shoerack')">View architecture <span aria-hidden="true">→</span></button>
+            <a class="work-button" href="https://shoe-rack-nu.vercel.app/" target="_blank" rel="noopener noreferrer">Live app <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-
-        <!-- Product Image Preview with Hover Action -->
-        <div class="fullwidth-visual">
-          <a href="https://shoe-rack-nu.vercel.app/" target="_blank" rel="noopener noreferrer" class="visual-link-wrapper" aria-label="Open Live Shoe Rack Application">
-            <img 
-              src="assets/Shopping.png" 
-              alt="Shoe Rack E-Commerce Interface UI" 
-              class="fullwidth-img"
-              loading="lazy"
-            />
-            <div class="visual-cta-overlay mono">
-              <span>LAUNCH APPLICATION ↗</span>
-            </div>
-          </a>
-        </div>
-
-        <!-- Details Strip -->
-        <div class="fullwidth-details-strip">
-          <div class="strip-info">
-            <div class="project-index-strip mono">
-              <span class="project-number">01</span>
-              <span class="project-category">// PRODUCTION WEB APPLICATION · E-COMMERCE</span>
-            </div>
-            <h3 class="fullwidth-title">Shoe Rack — Footwear E-Commerce Platform</h3>
-            <p class="fullwidth-summary">
-              Production footwear storefront engineered with Angular, TypeScript, and reactive state management. Fast sub-second client-side interaction deployed on Vercel Edge with automated CI/CD.
-            </p>
-            <div class="project-tech-chips mono">
-              <span class="tech-chip primary">Angular 12</span>
-              <span class="tech-chip primary">TypeScript</span>
-              <span class="tech-chip">SCSS</span>
-              <span class="tech-chip">RxJS Store</span>
-              <span class="tech-chip">Bootstrap 5</span>
-              <span class="tech-chip">Vercel Edge</span>
-            </div>
-          </div>
-
-          <div class="strip-specs">
-            <div class="spec-bullet-list">
-              <div class="bullet-item">
-                <span class="b-dot"></span>
-                <span>Fast Multi-Attribute Filtering Engine</span>
-              </div>
-              <div class="bullet-item">
-                <span class="b-dot"></span>
-                <span>Reactive RxJS Shopping Cart Store</span>
-              </div>
-              <div class="bullet-item">
-                <span class="b-dot"></span>
-                <span>Sub-1.5s First Contentful Load (FCP)</span>
-              </div>
-            </div>
-
-            <div class="strip-buttons-group">
-              <a href="https://shoe-rack-nu.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                <span>Launch Live Application</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </a>
-
-              <button (click)="openProjectModal('shoerack')" class="btn btn-secondary">
-                <span>Technical Architecture</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <line x1="12" y1="16" x2="12" y2="12"></line>
-                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-
       </article>
 
-    </div>
+      <article class="work-row">
+        <div class="work-preview work-preview-business">
+          <img decoding="async" src="assets/work-smartdeal-hero.webp" alt="Illustration of a desktop inventory dashboard with shipping cartons and a barcode scanner" loading="lazy">
+        </div>
+        <div class="work-card">
+          <p class="work-category">Business automation · Web</p>
+          <h3>Smart Deal Zone</h3>
+          <p>A business platform for managing inventory, product categories, payments, and orders.</p>
+          <div class="work-actions">
+            <a class="work-button" routerLink="/portfolio/smartdeal">View project <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
 
+      <article class="work-row">
+        <div class="work-preview work-preview-mobile">
+          <img decoding="async" src="assets/work-mobile-hero.webp" alt="Illustration of product browsing and order tracking on two phones" loading="lazy">
+        </div>
+        <div class="work-card">
+          <p class="work-category">Business automation · Mobile</p>
+          <h3>Business Automation Mobile</h3>
+          <p>Brings product browsing, secure payments, and order tracking into a mobile workflow.</p>
+          <div class="work-actions">
+            <a class="work-button" routerLink="/portfolio/mobile">View mobile project <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
   </div>
 
-  <!-- ══════════════════════════════════════════════════════════
-       TECHNICAL ARCHITECTURE MODAL
-       ══════════════════════════════════════════════════════════ -->
   <div class="project-modal" [class.active]="selectedProject !== null" (click)="closeProjectModal()">
     <div class="modal-content" (click)="$event.stopPropagation()">
 

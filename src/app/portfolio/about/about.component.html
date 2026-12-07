@@ -1,118 +1,67 @@
-<section class="about-section" id="about">
+<section class="about-section" id="about" aria-labelledby="about-title">
   <div class="container">
 
-    <!-- Section Header -->
-    <div class="section-header">
-      <div class="section-tag mono">// ARCHITECTURAL PHILOSOPHY</div>
-      <h2 class="section-title">
-        About the <span class="dim">Engineer</span>
-      </h2>
-      <p class="section-description">
-        Frontend Developer specializing in Angular, TypeScript, and hybrid mobile application architecture.
-      </p>
-    </div>
-
-    <!-- Editorial Layout -->
-    <div class="about-editorial-grid">
-
-      <!-- ── Left Column: Statement & Story ── -->
-      <div class="about-narrative">
-        <blockquote class="editorial-quote">
-          “I approach frontend engineering as an applied science: clean component boundaries, predictable reactive state, and zero unnecessary overhead.”
-        </blockquote>
-
-        <div class="narrative-body">
-          <p>
-            I'm <strong class="text-white">Pagalavan M.</strong>, a Frontend Engineer specializing in 
-            <span class="text-white">Angular, TypeScript, and JavaScript</span>, with 2.4+ years of production engineering experience. 
-            At <strong class="text-white">Thanjai Cloud Technologies</strong>, I own the frontend layer end-to-end for commercial web applications 
-            and companion Android mobile products.
-          </p>
-          <p>
-            My engineering practice focuses on enterprise-scale Angular architecture, modular reusable component systems, responsive cross-browser fidelity, and secure RESTful integrations. Whether engineering OAuth 2.0 / JWT session handoffs, designing dynamic schema-driven form generators, or extending web codebases into native Android applications with Ionic and Capacitor, I build software designed to scale cleanly, load instantly, and deliver refined user experiences.
-          </p>
-        </div>
-
-        <div class="about-actions">
-          <a href="assets/Pagalavan_M_Angular_Developer_Resume.pdf" download="Pagalavan_M_Angular_Developer_Resume.pdf" class="btn btn-secondary">
-            <span>Download Curriculum Vitae</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-          </a>
-          <a (click)="scrollToSection('contact')" class="btn-text mono">
-            <span>Initiate Collaboration</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
-        </div>
+    <div class="about-board" (pointermove)="moveCollage($event)" (pointerleave)="resetCollage($event)">
+      <div class="board-props" aria-hidden="true">
+        <img class="prop-headphones" src="assets/about-prop-headphones.webp" alt="" loading="lazy">
+        <img class="prop-coffee" src="assets/about-prop-coffee.webp" alt="" loading="lazy">
+        <img class="prop-notebook" src="assets/about-prop-notebook.webp" alt="" loading="lazy">
+        <img class="prop-camera" src="assets/about-prop-camera.webp" alt="" loading="lazy">
+        <img class="prop-plant" src="assets/about-prop-plant.webp" alt="" loading="lazy">
+        <img class="prop-swatches" src="assets/about-prop-swatches.webp" alt="" loading="lazy">
       </div>
-
-      <!-- ── Right Column: Technical Spec Sheet ── -->
-      <div class="about-spec-column">
-        
-        <div class="spec-card">
-          <div class="spec-card-header">
-            <span class="mono spec-card-tag">// SYSTEM SPECIFICATION</span>
-            <span class="badge-status">
-              <span class="pulse-dot"></span> Open to Roles
-            </span>
-          </div>
-
-          <div class="spec-table">
-            <div class="spec-table-row">
-              <span class="spec-key mono">PRIMARY SPECIALIZATION</span>
-              <span class="spec-val">Angular 12–17+ &amp; TypeScript</span>
-            </div>
-            <div class="spec-table-row">
-              <span class="spec-key mono">SECONDARY SPECIALIZATION</span>
-              <span class="spec-val">Android Mobile (Ionic 5 &amp; Capacitor)</span>
-            </div>
-            <div class="spec-table-row">
-              <span class="spec-key mono">CURRENT ROLE</span>
-              <span class="spec-val">Frontend Developer @ Thanjai Cloud Technologies</span>
-            </div>
-            <div class="spec-table-row">
-              <span class="spec-key mono">UI &amp; WEB STANDARDS</span>
-              <span class="spec-val">HTML5, CSS3/SCSS, Responsive Design, WCAG A11y</span>
-            </div>
-            <div class="spec-table-row">
-              <span class="spec-key mono">INTEGRATION &amp; AUTH</span>
-              <span class="spec-val">REST APIs, OAuth 2.0, JWT, Swagger, Razorpay</span>
-            </div>
-            <div class="spec-table-row">
-              <span class="spec-key mono">EDUCATION</span>
-              <span class="spec-val">B.Com Computer Applications (2018–2021)</span>
-            </div>
-            <div class="spec-table-row">
-              <span class="spec-key mono">BASE LOCATION</span>
-              <span class="spec-val">Tamil Nadu, India 🇮🇳 (Open to Remote/Hybrid)</span>
-            </div>
+      <div class="board-frame">
+        <div class="board-copy">
+          <p class="board-label">About me</p>
+          <h2 id="about-title">The human<br>in this loop</h2>
+          <p class="board-intro">I’m Pagalavan, a coder and an optimist. I build for the web and Android, and I’m usually convinced the next build will pass.</p>
+          <p class="board-intro">Off-screen, I’m watching football, cheering for Ronaldo, or looking for the next trip. Ooty and Wayanad made it onto the board.</p>
+          <div class="photo-stack">
+            <img class="photo-landscape" src="assets/about-wayanad.webp" alt="Looking toward a waterfall in Wayanad" loading="lazy">
+            <img class="photo-portrait" src="assets/about-ooty-portrait.webp" width="480" height="600" alt="Pagalavan wearing sunglasses in Ooty" loading="lazy">
           </div>
         </div>
 
-        <!-- Metric Cards -->
-        <div class="about-metric-grid">
-          <div class="metric-box">
-            <span class="metric-val mono">2.4+</span>
-            <span class="metric-lbl mono">Years Production Exp</span>
+        <figure class="paint-window">
+          <div class="paint-title" aria-hidden="true">▧ &nbsp; Portrait - Paint <span>▁ □ ×</span></div>
+          <div class="paint-menu" aria-hidden="true">File &nbsp; Edit &nbsp; View &nbsp; Image &nbsp; Help</div>
+          <div class="paint-body">
+            <div class="paint-tools" aria-hidden="true">
+              <span>✥</span><span>⬚</span><span>✎</span><span>◩</span>
+              <span>⌕</span><span>A</span><span>╲</span><span>〰</span>
+              <span>□</span><span>○</span>
+            </div>
+            <img src="assets/about-portrait-cafe.webp" alt="Black-and-white portrait of Pagalavan M." loading="lazy">
           </div>
-          <div class="metric-box">
-            <span class="metric-val mono">20+</span>
-            <span class="metric-lbl mono">Reusable UI Modules</span>
-          </div>
-          <div class="metric-box">
-            <span class="metric-val mono">30%</span>
-            <span class="metric-lbl mono">Load Time Cut (OnPush)</span>
-          </div>
+          <div class="paint-palette" aria-hidden="true"></div>
+        </figure>
+
+        <div class="board-music">
+          <button type="button" class="turntable" [class.is-playing]="musicPlaying"
+            aria-label="Portfolio soundtrack" [attr.aria-pressed]="musicPlaying" (click)="toggleMusic()">
+            <span class="record" aria-hidden="true"></span>
+            <span class="tonearm" aria-hidden="true"></span>
+            <span class="turntable-power" aria-hidden="true"></span>
+            <span class="turntable-label" aria-hidden="true">{{ musicPlaying ? 'Pause' : 'Play' }}</span>
+          </button>
+          <audio #soundtrack src="assets/portfolio-music.wav" preload="none" loop
+            (playing)="musicPlaying = true" (pause)="musicPlaying = false" (error)="reportMusicError()"></audio>
+          <p *ngIf="musicError" class="turntable-error" role="status">{{ musicError }}</p>
+          <a class="spotify-link" href="https://open.spotify.com/track/4iH31mAwPbG9SSPN6nHWgu" target="_blank" rel="noopener noreferrer" aria-label="The Night We Met by Lord Huron on Spotify (opens in a new tab)">
+            <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="12" fill="#1ed760"/>
+              <path d="M5 9c4.7-1.6 9.9-1.1 14 1.2M6 12.5c3.8-1.2 8-.8 11.4 1M7 15.8c3.1-.9 6.4-.5 9 .9" fill="none" stroke="#123328" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            The Night We Met <span aria-hidden="true">↗</span>
+          </a>
+          <figure class="football-stickers">
+            <img class="ronaldo-sticker" src="assets/about-ronaldo-siuuu.webp" width="480" height="622" alt="Cristiano Ronaldo in his Siuuu celebration pose" loading="lazy">
+            <img class="football-sticker" src="assets/about-football-sticker.webp" width="420" height="366" alt="" loading="lazy">
+            <figcaption>Even my side projects get a Siuuu.</figcaption>
+          </figure>
         </div>
 
       </div>
-
     </div>
 
   </div>

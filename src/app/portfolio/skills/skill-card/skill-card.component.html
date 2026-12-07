@@ -1,0 +1,5 @@
+<article class="skill-card" [class.featured]="skill.label">
+  <h4>{{ skill.title }}</h4>
+  <p *ngIf="skill.label" class="skill-label">{{ skill.label }}</p>
+  <p class="skill-detail">{{ skill.detail }}</p>
+</article>
