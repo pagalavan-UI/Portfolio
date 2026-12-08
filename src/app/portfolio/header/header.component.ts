@@ -6,11 +6,6 @@ import { Component, HostListener } from '@angular/core';
   styleUrls: ['./header.component.css']
 })
 export class HeaderComponent {
-  readonly heroClips = [
-    { source: 'assets/hero-ooty-3535.mp4', poster: 'assets/hero-ooty-3535.webp', label: 'Ooty at night' },
-    { source: 'assets/hero-ooty-3479.mp4', poster: 'assets/hero-ooty-3479.webp', label: 'Ooty in daylight' }
-  ];
-
   activePath = 'life';
 
   @HostListener('window:scroll')

@@ -22,12 +22,6 @@
             <div><dt>Based in</dt><dd>Tamil Nadu, India</dd></div>
           </dl>
         </div>
-        <figure *ngFor="let clip of heroClips; first as first" class="intro-print"
-          [class.intro-print-first]="first" [class.intro-print-second]="!first">
-          <video class="intro-video" [src]="clip.source" [poster]="clip.poster"
-            autoplay muted playsinline loop preload="metadata"></video>
-          <figcaption>{{ clip.label }}</figcaption>
-        </figure>
         <button type="button" class="intro-work" (click)="scrollToSection('work')">
           <span aria-hidden="true">↓</span> Selected work
         </button>
