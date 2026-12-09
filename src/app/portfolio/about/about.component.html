@@ -1,14 +1,15 @@
 <section class="about-section" id="about" aria-labelledby="about-title">
   <div class="container">
 
-    <div class="about-board" (pointermove)="moveCollage($event)" (pointerleave)="resetCollage($event)">
+    <div class="about-board" (pointerdown)="pickUpPiece($event)" (pointermove)="movePiece($event)"
+      (pointerup)="dropPiece($event)" (pointercancel)="cancelDrag($event)" (lostpointercapture)="cancelDrag($event)">
       <div class="board-props" aria-hidden="true">
-        <img class="prop-headphones" src="assets/about-prop-headphones.webp" alt="" loading="lazy">
-        <img class="prop-coffee" src="assets/about-prop-coffee.webp" alt="" loading="lazy">
-        <img class="prop-notebook" src="assets/about-prop-notebook.webp" alt="" loading="lazy">
-        <img class="prop-camera" src="assets/about-prop-camera.webp" alt="" loading="lazy">
-        <img class="prop-plant" src="assets/about-prop-plant.webp" alt="" loading="lazy">
-        <img class="prop-swatches" src="assets/about-prop-swatches.webp" alt="" loading="lazy">
+        <img class="prop-headphones" data-collage-piece draggable="false" src="assets/about-prop-headphones.webp" alt="" loading="lazy">
+        <img class="prop-coffee" data-collage-piece draggable="false" src="assets/about-prop-coffee.webp" alt="" loading="lazy">
+        <img class="prop-notebook" data-collage-piece draggable="false" src="assets/about-prop-notebook.webp" alt="" loading="lazy">
+        <img class="prop-camera" data-collage-piece draggable="false" src="assets/about-prop-camera.webp" alt="" loading="lazy">
+        <img class="prop-plant" data-collage-piece draggable="false" src="assets/about-prop-plant.webp" alt="" loading="lazy">
+        <img class="prop-swatches" data-collage-piece draggable="false" src="assets/about-prop-swatches.webp" alt="" loading="lazy">
       </div>
       <div class="board-frame">
         <div class="board-copy">
@@ -17,12 +18,12 @@
           <p class="board-intro">I’m Pagalavan, a coder and an optimist. I build for the web and Android, and I’m usually convinced the next build will pass.</p>
           <p class="board-intro">Off-screen, I’m watching football, cheering for Ronaldo, or looking for the next trip. Ooty and Wayanad made it onto the board.</p>
           <div class="photo-stack">
-            <img class="photo-landscape" src="assets/about-wayanad.webp" alt="Looking toward a waterfall in Wayanad" loading="lazy">
-            <img class="photo-portrait" src="assets/about-ooty-portrait.webp" width="480" height="600" alt="Pagalavan wearing sunglasses in Ooty" loading="lazy">
+            <img class="photo-landscape" data-collage-piece draggable="false" src="assets/about-wayanad.webp" alt="Looking toward a waterfall in Wayanad" loading="lazy">
+            <img class="photo-portrait" data-collage-piece draggable="false" src="assets/about-ooty-portrait.webp" width="480" height="600" alt="Pagalavan wearing sunglasses in Ooty" loading="lazy">
           </div>
         </div>
 
-        <figure class="paint-window">
+        <figure class="paint-window" data-collage-piece>
           <div class="paint-title" aria-hidden="true">▧ &nbsp; Portrait - Paint <span>▁ □ ×</span></div>
           <div class="paint-menu" aria-hidden="true">File &nbsp; Edit &nbsp; View &nbsp; Image &nbsp; Help</div>
           <div class="paint-body">
@@ -31,7 +32,7 @@
               <span>⌕</span><span>A</span><span>╲</span><span>〰</span>
               <span>□</span><span>○</span>
             </div>
-            <img src="assets/about-portrait-cafe.webp" alt="Black-and-white portrait of Pagalavan M." loading="lazy">
+            <img draggable="false" src="assets/about-portrait-cafe.webp" alt="Black-and-white portrait of Pagalavan M." loading="lazy">
           </div>
           <div class="paint-palette" aria-hidden="true"></div>
         </figure>
@@ -55,8 +56,8 @@
             The Night We Met <span aria-hidden="true">↗</span>
           </a>
           <figure class="football-stickers">
-            <img class="ronaldo-sticker" src="assets/about-ronaldo-siuuu.webp" width="480" height="622" alt="Cristiano Ronaldo in his Siuuu celebration pose" loading="lazy">
-            <img class="football-sticker" src="assets/about-football-sticker.webp" width="420" height="366" alt="" loading="lazy">
+            <img class="ronaldo-sticker" data-collage-piece draggable="false" src="assets/about-ronaldo-white-kit.webp" width="500" height="500" alt="Cristiano Ronaldo celebrating in a white kit" loading="lazy">
+            <img class="football-sticker" data-collage-piece draggable="false" src="assets/about-football-sticker.webp" width="420" height="366" alt="" loading="lazy">
             <figcaption>Even my side projects get a Siuuu.</figcaption>
           </figure>
         </div>
@@ -66,3 +67,4 @@
 
   </div>
 </section>
+

@@ -1,6 +1,23 @@
 <div class="portfolio-site">
   <main id="main-content">
     <section id="home" class="portfolio-intro" aria-labelledby="intro">
+      <nav class="path-dock" aria-label="Quick navigation">
+        <button type="button" [attr.aria-current]="activePath === 'life' ? 'location' : null" (click)="scrollToSection('about')">The Life</button>
+        <button type="button" [attr.aria-current]="activePath === 'work' ? 'location' : null" (click)="scrollToSection('work')">The Work</button>
+        <button type="button" [attr.aria-current]="activePath === 'skills' ? 'location' : null" (click)="scrollToSection('stack')">The Skills</button>
+        <button type="button" [attr.aria-current]="activePath === 'info' ? 'location' : null" (click)="scrollToSection('contact')">The Info</button>
+        <button type="button" class="music-toggle" aria-label="Music" [attr.aria-pressed]="about.musicPlaying" (click)="about.toggleMusic()">
+          <span aria-hidden="true">♫</span>
+        </button>
+      </nav>
+      <div class="intro-stickers" aria-hidden="true">
+        <img class="intro-sticker sticker-ash" src="assets/hero-stickers/ash-sticker.png" alt="" decoding="async">
+        <img class="intro-sticker sticker-shin-chan" src="assets/hero-stickers/shin-chan-sticker.png" alt="" decoding="async">
+        <img class="intro-sticker sticker-bison" src="assets/hero-stickers/bison-sticker.png" alt="" decoding="async">
+        <img class="intro-sticker sticker-penguin" src="assets/hero-stickers/penguin-sticker.png" alt="" decoding="async">
+        <img class="intro-sticker sticker-lemur" src="assets/hero-stickers/lemur-sticker.png" alt="" decoding="async">
+        <img class="intro-sticker sticker-turtle" src="assets/hero-stickers/turtle-sticker.png" alt="" decoding="async">
+      </div>
       <div class="intro">
         <div class="intro-copy">
           <p class="intro-role">Hi, I’m Pagalavan.</p>
@@ -16,9 +33,6 @@
           <video class="intro-video" [src]="clip.source" [poster]="clip.poster"
             autoplay [muted]="true" playsinline loop preload="metadata"></video>
         </figure>
-        <button type="button" class="intro-work" (click)="scrollToSection('work')">
-          <span aria-hidden="true">↓</span> Selected work
-        </button>
       </div>
     </section>
 
@@ -32,15 +46,4 @@
 
   <app-footer></app-footer>
 
-  <div class="portfolio-controls">
-    <nav class="path-dock" aria-label="Quick navigation">
-      <button type="button" [attr.aria-current]="activePath === 'life' ? 'location' : null" (click)="scrollToSection('about')">The Life</button>
-      <button type="button" [attr.aria-current]="activePath === 'work' ? 'location' : null" (click)="scrollToSection('work')">The Work</button>
-      <button type="button" [attr.aria-current]="activePath === 'skills' ? 'location' : null" (click)="scrollToSection('stack')">The Skills</button>
-      <button type="button" [attr.aria-current]="activePath === 'info' ? 'location' : null" (click)="scrollToSection('contact')">The Info</button>
-      <button type="button" class="music-toggle" aria-label="Music" [attr.aria-pressed]="about.musicPlaying" (click)="about.toggleMusic()">
-        <span aria-hidden="true">♫</span>
-      </button>
-    </nav>
-  </div>
 </div>

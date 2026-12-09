@@ -1,38 +1,31 @@
 <section class="tech-skills" id="stack" aria-labelledby="skills-title">
-  <div class="container tech-container">
-    <h2 id="skills-title">Tech skills</h2>
-    <div class="toolbox-grid">
-      <article class="toolbox-card" *ngFor="let group of skillGroups"
-        [class.toolbox-featured]="group.featured" [attr.id]="group.anchor || null">
-        <header class="toolbox-heading">
-          <span class="toolbox-icon" aria-hidden="true">{{ group.icon }}</span>
-          <div>
-            <h3>{{ group.title }}</h3>
-            <p *ngIf="group.featured">{{ group.description }}</p>
-          </div>
-        </header>
-        <ul *ngIf="group.featured; else supportingTools" class="toolbox-tools">
-          <li *ngFor="let skill of group.skills">
-            <strong>{{ skill.title }}</strong>
-            <p>{{ skill.detail }}</p>
+  <div class="toolkit-layout">
+    <header class="toolkit-intro">
+      <p class="eyebrow">MY TOOLKIT <span></span></p>
+      <h2 id="skills-title">Technical <em>Skills</em></h2>
+      <p class="intro-copy">A curated set of technologies and tools I use to build robust, scalable and user-friendly applications.</p>
+      <img class="toolkit-collage" src="assets/skills-landscape-collage.png" alt="" width="1024" height="1536" loading="lazy">
+    </header>
+    <div class="toolkit-rows">
+      <article class="toolkit-row" *ngFor="let group of groups">
+        <span class="category-art" aria-hidden="true">
+          <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" [ngSwitch]="group.mark">
+            <g *ngSwitchCase="'code'"><path d="m24 23-17 17 17 17m32-34 17 17-17 17M48 15 32 65"/></g>
+            <g *ngSwitchCase="'server'"><rect x="11" y="12" width="58" height="17" rx="7"/><rect x="11" y="32" width="58" height="17" rx="7"/><rect x="11" y="52" width="58" height="17" rx="7"/><path d="M19 21h2m6 0h2M19 41h2m6 0h2M19 61h2m6 0h2"/></g>
+            <g *ngSwitchCase="'database'"><ellipse cx="40" cy="18" rx="29" ry="11"/><path d="M11 18v43c0 15 58 15 58 0V18M11 39c0 15 58 15 58 0M11 57c0 15 58 15 58 0"/></g>
+            <g *ngSwitchCase="'phone'" transform="rotate(-12 40 40)"><rect x="20" y="5" width="40" height="70" rx="5"/><path d="M20 14h40M20 65h40M36 70h8m-8-39-6 8 6 7m8-15 6 8-6 7"/></g>
+            <g *ngSwitchDefault><path d="m32 8-2 8-8 4-8-2-7 12 6 6v9l-6 6 7 12 8-2 8 4 2 8h15l2-8 8-4 8 2 7-12-6-6v-9l6-6-7-12-8 2-8-4-2-8z"/><circle cx="40" cy="40" r="15"/></g>
+          </svg>
+        </span>
+        <div class="row-copy"><h3>{{ group.title }}</h3><p>{{ group.description }}</p></div>
+        <ul class="technology-list" [attr.aria-label]="group.title + ' technologies'">
+          <li *ngFor="let tool of group.tools" [attr.title]="tool.name">
+            <img *ngIf="tool.icon" [src]="'assets/tech-icons/' + tool.icon.split('/')[1] + '.svg'" alt="" width="46" height="46" loading="lazy" (error)="iconFailed($event)">
+            <span [class.api-label]="!tool.icon">{{ tool.name }}</span>
           </li>
         </ul>
-        <ng-template #supportingTools>
-          <details class="toolbox-details">
-            <summary [attr.aria-label]="'Show ' + group.title + ' skills'">
-              <span class="toolbox-tool-names">
-                <span *ngFor="let skill of group.skills">{{ skill.title }}</span>
-              </span>
-            </summary>
-            <ul class="toolbox-tools">
-              <li *ngFor="let skill of group.skills">
-                <strong>{{ skill.title }}</strong>
-                <p>{{ skill.detail }}</p>
-              </li>
-            </ul>
-          </details>
-        </ng-template>
       </article>
     </div>
   </div>
 </section>
+

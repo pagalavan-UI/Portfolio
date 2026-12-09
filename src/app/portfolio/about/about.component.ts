@@ -1,6 +1,20 @@
 import { Component, AfterViewInit, ElementRef, OnDestroy, ViewChild } from '@angular/core';
 import { AnimationService } from '../../services/animation.service';
 
+interface PiecePosition {
+  x: number;
+  y: number;
+}
+
+interface PieceDrag {
+  piece: HTMLElement;
+  pointerId: number;
+  start: PiecePosition;
+  origin: PiecePosition;
+  bounds: DOMRect;
+  moved: boolean;
+}
+
 @Component({
   selector: 'app-about',
   templateUrl: './about.component.html',
@@ -9,6 +23,10 @@ import { AnimationService } from '../../services/animation.service';
 export class AboutComponent implements AfterViewInit, OnDestroy {
 
   @ViewChild('soundtrack') private soundtrack!: ElementRef<HTMLAudioElement>;
+
+  private readonly piecePositions = new WeakMap<HTMLElement, PiecePosition>();
+  private heldPiece?: PieceDrag;
+  private pieceLayer = 0;
 
   musicPlaying = false;
   musicError = '';
@@ -64,22 +82,87 @@ export class AboutComponent implements AfterViewInit, OnDestroy {
     if (cards.length) this.animationService.revealStagger(Array.from(cards), 0.1);
   }
 
-  moveCollage(event: PointerEvent): void {
-    if (event.pointerType !== 'mouse') return;
+  pickUpPiece(event: PointerEvent): void {
+    if (this.heldPiece || !event.isPrimary || event.button !== 0 || !(event.target instanceof Element)) return;
 
-    const board = event.currentTarget as HTMLElement;
-    const bounds = board.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    const piece = event.target.closest<HTMLElement>('[data-collage-piece]');
+    if (!piece) return;
 
-    board.style.setProperty('--collage-x', `${x * 28}px`);
-    board.style.setProperty('--collage-y', `${y * 22}px`);
+    event.preventDefault();
+    piece.setPointerCapture(event.pointerId);
+    this.heldPiece = {
+      piece,
+      pointerId: event.pointerId,
+      start: { x: event.clientX, y: event.clientY },
+      origin: this.piecePositions.get(piece) ?? { x: 0, y: 0 },
+      bounds: piece.getBoundingClientRect(),
+      moved: false
+    };
+    piece.style.zIndex = String(++this.pieceLayer);
+    piece.classList.add('is-held');
   }
 
-  resetCollage(event: PointerEvent): void {
-    const board = event.currentTarget as HTMLElement;
-    board.style.removeProperty('--collage-x');
-    board.style.removeProperty('--collage-y');
+  movePiece(event: PointerEvent): void {
+    const drag = this.heldPiece;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+
+    const x = event.clientX - drag.start.x;
+    const y = event.clientY - drag.start.y;
+    if (!drag.moved && Math.hypot(x, y) < 4) return;
+
+    drag.moved = true;
+    this.positionPiece(drag.piece, { x: drag.origin.x + x, y: drag.origin.y + y });
+  }
+
+  dropPiece(event: PointerEvent): void {
+    const drag = this.heldPiece;
+    if (!drag || drag.pointerId !== event.pointerId || !(event.currentTarget instanceof HTMLElement)) return;
+
+    this.movePiece(event);
+    const board = event.currentTarget;
+    const { left, right, top, bottom } = board.getBoundingClientRect();
+    const { clientX, clientY } = event;
+    if (clientX < left || clientX > right || clientY < top || clientY > bottom) {
+      this.cancelDrag(event);
+      return;
+    }
+
+    if (drag.moved) {
+      const target = document.elementsFromPoint(clientX, clientY)
+        .map(element => element.closest<HTMLElement>('[data-collage-piece]'))
+        .find(piece => piece && piece !== drag.piece && board.contains(piece));
+      if (target) {
+        const targetBounds = target.getBoundingClientRect();
+        const x = targetBounds.left + targetBounds.width / 2 - (drag.bounds.left + drag.bounds.width / 2);
+        const y = targetBounds.top + targetBounds.height / 2 - (drag.bounds.top + drag.bounds.height / 2);
+        const targetPosition = this.piecePositions.get(target) ?? { x: 0, y: 0 };
+
+        this.positionPiece(target, { x: targetPosition.x - x, y: targetPosition.y - y });
+        this.positionPiece(drag.piece, { x: drag.origin.x + x, y: drag.origin.y + y });
+      }
+    }
+
+    this.releasePiece(drag);
+  }
+
+  cancelDrag(event: PointerEvent): void {
+    const drag = this.heldPiece;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+
+    this.positionPiece(drag.piece, drag.origin);
+    this.releasePiece(drag);
+  }
+
+  private positionPiece(piece: HTMLElement, position: PiecePosition): void {
+    this.piecePositions.set(piece, position);
+    piece.style.setProperty('--piece-x', position.x + 'px');
+    piece.style.setProperty('--piece-y', position.y + 'px');
+  }
+
+  private releasePiece(drag: PieceDrag): void {
+    this.heldPiece = undefined;
+    drag.piece.classList.remove('is-held');
+    if (drag.piece.hasPointerCapture(drag.pointerId)) drag.piece.releasePointerCapture(drag.pointerId);
   }
 
   scrollToSection(sectionId: string): void {

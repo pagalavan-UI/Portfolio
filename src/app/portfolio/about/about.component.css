@@ -414,14 +414,6 @@
   .board-music { margin-top: -1.35rem; }
 }
 
-@media (min-width: 950px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .paint-window, .photo-stack, .turntable, .football-stickers {
-    translate: var(--collage-x, 0px) var(--collage-y, 0px);
-    transition: translate 180ms ease-out;
-  }
-
-}
-
 .paint-body img { filter: grayscale(1); }
 
 .paint-palette {
@@ -432,12 +424,29 @@
     linear-gradient(90deg, #151515 10%, #fff 10% 20%, #6d6d6d 20% 30%, #cc2b25 30% 40%, #e6c735 40% 50%, #277833 50% 60%, #58b8cf 60% 70%, #284cc7 70% 80%, #9539af 80% 90%, #eb8c51 90%);
 }
 
-.about-board { position: relative; }
+.about-board {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-collage-piece] {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  translate: var(--piece-x, 0px) var(--piece-y, 0px);
+}
+
+.paint-window[data-collage-piece],
+.ronaldo-sticker[data-collage-piece] {
+  position: relative;
+}
+
+[data-collage-piece].is-held { cursor: grabbing; }
 
 .board-props {
   position: absolute;
   inset: 0;
-  z-index: 2;
   pointer-events: none;
 }
 
@@ -463,13 +472,6 @@
 
 @media (max-width: 949px) {
   .board-props { display: none; }
-}
-
-@media (min-width: 950px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .board-props img {
-    translate: calc(var(--collage-x, 0px) * -.6) calc(var(--collage-y, 0px) * -.6);
-    transition: translate 180ms ease-out;
-  }
 }
 
 .turntable {

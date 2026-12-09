@@ -9,12 +9,6 @@
   background-color: transparent;
 }
 
-.editorial-projects-list {
-  display: flex;
-  flex-direction: column;
-  gap: 5.5rem;
-}
-
 /* ── Editorial Showcase Card Common ── */
 .project-showcase-editorial {
   display: grid;
@@ -733,78 +727,109 @@
     justify-content: center;
   }
 }
-.work-container { max-width: 67rem; }
-.work-heading { margin-bottom: 1.6rem; }
-.work-heading h2 { font: 400 clamp(2rem, 4vw, 3rem)/1.1 Georgia, serif; color: #24332a; }
+.work-container {
+  --page-ink: #302721;
+  --page-rose: #a13152;
+  position: relative;
+  max-width: 75rem;
+  padding: clamp(1.45rem, 5.5vw, 4.6rem);
+  border: .35rem solid #997047;
+  border-radius: .75rem 1rem .85rem .75rem;
+  background:
+    radial-gradient(ellipse at 18% 12%, #ffffff9c, transparent 62%),
+    repeating-linear-gradient(3deg, #71513409 0 1px, transparent 1px 5px),
+    #fffaf0;
+  box-shadow: inset 0 0 1.6rem #a57c4a40, 0 .65rem 1.25rem #573b2938;
+  color: var(--page-ink);
+}
+
+.projects-section {
+  padding-inline: clamp(.8rem, 6vw, 5rem);
+  background:
+    linear-gradient(#a78b711b 1px, transparent 1px),
+    linear-gradient(90deg, #a78b711b 1px, transparent 1px),
+    #faf3e5;
+  background-position: center top;
+  background-size: 2.65rem 2.65rem;
+}
+
+.work-heading { margin-bottom: clamp(1rem, 4vw, 2.9rem); }
+.work-heading h2 {
+  margin: 0;
+  font: 400 clamp(2.15rem, 5.1vw, 3.85rem)/1.04 Georgia, serif;
+  letter-spacing: -.045em;
+}
+
 .editorial-projects-list {
   display: grid;
-  gap: 1.25rem;
   grid-template-columns: minmax(0, 1fr);
 }
 
 .work-row {
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(.8rem, 2vw, 1.35rem);
   min-width: 0;
-  border: 1px solid #29351d50;
-  border-radius: .75rem;
-  overflow: hidden;
-  background: #fffdf6;
-  box-shadow: 3px 4px #24332a1c;
+  padding-block: clamp(1.2rem, 3vw, 2.2rem);
+  border-top: 1px dashed #8d776590;
 }
 
 .work-preview {
   position: relative;
+  grid-column: 2;
+  grid-row: 1;
   min-width: 0;
-  aspect-ratio: 1.65;
-  overflow: hidden;
-  background-position: center;
-  background-size: cover;
+  aspect-ratio: .94;
+  background: var(--illustration-paper);
+  clip-path: polygon(3% 8%, 14% 4%, 21% 6%, 35% 1%, 48% 5%, 53% 2%, 67% 4%,
+    76% 2%, 90% 6%, 97% 12%, 96% 30%, 100% 38%, 97% 57%, 99% 69%, 94% 84%,
+    95% 92%, 81% 98%, 69% 95%, 60% 99%, 44% 96%, 31% 99%, 26% 96%, 11% 95%,
+    5% 88%, 2% 78%, 4% 69%, 1% 55%, 4% 42%, 0 28%, 3% 18%);
 }
 
-.work-preview-store { background-color: #ce8761; background-image: url('/assets/work-shoerack-backdrop.webp'); }
-.work-preview-business { background-color: #788bc2; background-image: url('/assets/work-smartdeal-backdrop.webp'); }
-.work-preview-mobile { background-color: #ab89b9; background-image: url('/assets/work-mobile-backdrop.webp'); }
+.work-preview-store { --illustration-paper: #efcdad; }
+.work-preview-business { --illustration-paper: #c7d8e9; }
+.work-preview-mobile { --illustration-paper: #e5cce3; }
 
 .work-preview img {
   position: absolute;
   inset: 0;
   margin: auto;
-  width: min(84%, 22rem);
-  height: 81%;
+  width: 94%;
+  height: 92%;
   object-fit: contain;
-  filter: drop-shadow(0 .55rem .45rem #18252546);
+  filter: drop-shadow(0 .25rem .3rem #38292245);
 }
 
 .work-card {
-  display: flex;
-  flex-direction: column;
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
   gap: .7rem;
-  padding: clamp(1.1rem, 2.8vw, 2rem);
-  border-top: 1px solid #29351d32;
-  color: #24332a;
+  min-width: 0;
 }
 
 .work-card h3 {
   margin: 0;
-  color: inherit;
-  font: 400 clamp(1.5rem, 3vw, 2.2rem)/1.05 Georgia, serif;
+  font: 400 clamp(1.45rem, 3.1vw, 2.45rem)/1.05 Georgia, serif;
+  letter-spacing: -.035em;
+  overflow-wrap: break-word;
 }
 
-.work-row-featured h3 { font-size: clamp(2rem, 4vw, 3.55rem); }
-.work-card p { margin: 0; max-width: 42ch; }
-.work-category, .work-stack { font: .76rem monospace; color: #40644f; }
-.work-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: auto; padding-top: .7rem; }
+.work-card p { margin: 0; line-height: 1.48; }
+.work-category, .work-stack { color: var(--page-rose); font-size: .9rem; }
+.work-actions { display: flex; flex-wrap: wrap; gap: .55rem .7rem; padding-top: .4rem; }
 
 .work-button {
   display: inline-flex;
   align-items: center;
   gap: .5rem;
-  min-height: 40px;
+  min-height: 44px;
   padding: .3rem .8rem;
   border: 1px solid #54746b;
   border-radius: 999px;
-  background: #f7fbf8;
+  background: #fffdf6;
   box-shadow: 0 2px #54746b;
   color: #24332a;
   font-size: .84rem;
@@ -812,17 +837,40 @@
   cursor: pointer;
 }
 
-.work-button:hover { background: #dcebe1; }
+.work-button:hover { background: #eaf0e7; }
 .work-button:focus-visible { outline: 2px solid #0c6768; outline-offset: 3px; }
 
-@media (min-width: 680px) {
-  .editorial-projects-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .work-row-featured {
-    grid-column: 1 / -1;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    grid-template-rows: 1fr;
+@media (min-width: 960px) {
+  .work-container {
+    isolation: isolate;
+    aspect-ratio: 3 / 2;
+    padding: clamp(2.8rem, 5.1vw, 4.6rem);
+    border: 0;
+    background: none;
+    box-shadow: none;
   }
-  .work-row-featured .work-preview { aspect-ratio: auto; min-height: 22rem; }
-  .work-row-featured .work-preview img { width: min(88%, 30rem); }
-  .work-row-featured .work-card { border-top: 0; border-left: 1px solid #29351d32; }
+
+  .work-container::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 -2%;
+    pointer-events: none;
+    background: url('/assets/work-notebook-spread.png') center / 100% 100% no-repeat;
+    filter: drop-shadow(0 .65rem .65rem #573b2940);
+  }
+
+  .editorial-projects-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(3rem, 7vw, 6rem);
+  }
+
+  .work-row:nth-child(-n + 2) { border-top: 0; padding-top: 0; }
+  .work-row:nth-child(2) { border-bottom: 1px dashed #8d776590; }
+}
+
+@media (max-width: 560px) {
+  .work-row { grid-template-columns: minmax(0, 1fr); }
+  .work-preview { grid-area: 1 / 1; width: min(100%, 13rem); aspect-ratio: 1.2; }
+  .work-card { grid-area: 2 / 1; }
 }
