@@ -1,6 +1,6 @@
 .experience-section {
   padding: var(--section-padding);
-  background: #fffdf6;
+  background: var(--bg-main);
   color: #24332a;
 }
 

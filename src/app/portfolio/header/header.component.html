@@ -1,16 +1,5 @@
 <div class="portfolio-site">
   <main id="main-content">
-    <header class="folio-bar">
-      <button class="folio-name" type="button" (click)="scrollToSection('home')">Pagalavan M.</button>
-      <nav class="paths" aria-label="Portfolio sections">
-        <button type="button" (click)="scrollToSection('work')">Work</button>
-        <button type="button" (click)="scrollToSection('about')">About</button>
-        <button type="button" (click)="scrollToSection('experience')">Experience</button>
-        <button type="button" (click)="scrollToSection('achievements')">Achievements</button>
-      </nav>
-      <button class="folio-contact" type="button" (click)="scrollToSection('contact')">Get in touch <span aria-hidden="true">↗</span></button>
-    </header>
-
     <section id="home" class="portfolio-intro" aria-labelledby="intro">
       <div class="intro">
         <div class="intro-copy">
@@ -22,19 +11,22 @@
             <div><dt>Based in</dt><dd>Tamil Nadu, India</dd></div>
           </dl>
         </div>
+        <figure *ngFor="let clip of heroClips; first as first" class="intro-print"
+          [class.intro-print-first]="first" [class.intro-print-second]="!first">
+          <video class="intro-video" [src]="clip.source" [poster]="clip.poster"
+            autoplay [muted]="true" playsinline loop preload="metadata"></video>
+        </figure>
         <button type="button" class="intro-work" (click)="scrollToSection('work')">
           <span aria-hidden="true">↓</span> Selected work
         </button>
       </div>
     </section>
 
-
     <div class="journal">
       <app-project></app-project>
       <app-about #about></app-about>
       <app-experience></app-experience>
       <app-skills></app-skills>
-      <app-achievements></app-achievements>
     </div>
   </main>
 
@@ -44,7 +36,7 @@
     <nav class="path-dock" aria-label="Quick navigation">
       <button type="button" [attr.aria-current]="activePath === 'life' ? 'location' : null" (click)="scrollToSection('about')">The Life</button>
       <button type="button" [attr.aria-current]="activePath === 'work' ? 'location' : null" (click)="scrollToSection('work')">The Work</button>
-      <button type="button" [attr.aria-current]="activePath === 'wows' ? 'location' : null" (click)="scrollToSection('achievements')">The Wows</button>
+      <button type="button" [attr.aria-current]="activePath === 'skills' ? 'location' : null" (click)="scrollToSection('stack')">The Skills</button>
       <button type="button" [attr.aria-current]="activePath === 'info' ? 'location' : null" (click)="scrollToSection('contact')">The Info</button>
       <button type="button" class="music-toggle" aria-label="Music" [attr.aria-pressed]="about.musicPlaying" (click)="about.toggleMusic()">
         <span aria-hidden="true">♫</span>

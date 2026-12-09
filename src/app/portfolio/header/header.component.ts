@@ -6,6 +6,11 @@ import { Component, HostListener } from '@angular/core';
   styleUrls: ['./header.component.css']
 })
 export class HeaderComponent {
+  readonly heroClips = [
+    { source: 'assets/hero-ooty-3535.mp4', poster: 'assets/hero-ooty-3535.webp' },
+    { source: 'assets/hero-ooty-3479.mp4', poster: 'assets/hero-ooty-3479.webp' }
+  ];
+
   activePath = 'life';
 
   @HostListener('window:scroll')
@@ -17,7 +22,7 @@ export class HeaderComponent {
     }
 
     const paths = [
-      { id: 'achievements', name: 'wows' },
+      { id: 'stack', name: 'skills' },
       { id: 'about', name: 'life' },
       { id: 'work', name: 'work' },
       { id: 'home', name: 'life' }

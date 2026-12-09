@@ -733,10 +733,6 @@
     justify-content: center;
   }
 }
-.projects-section {
-  background: radial-gradient(circle, #69746c36 .75px, transparent .9px) 0 0 / 22px 22px, #f7f5ed;
-}
-
 .work-container { max-width: 67rem; }
 .work-heading { margin-bottom: 1.6rem; }
 .work-heading h2 { font: 400 clamp(2rem, 4vw, 3rem)/1.1 Georgia, serif; color: #24332a; }

@@ -1,7 +1,6 @@
 .tech-skills {
   padding: var(--section-padding);
   color: #24332a;
-  background: radial-gradient(circle, #69746c36 .75px, transparent .9px) 0 0 / 22px 22px, #f7f5ed;
 }
 
 .tech-container { max-width: 67rem; }

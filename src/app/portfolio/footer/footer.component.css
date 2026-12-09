@@ -1,6 +1,6 @@
 .portfolio-footer {
   padding-block: clamp(3rem, 7vw, 6rem) 1.5rem;
-  background: #fffdf6;
+  background: var(--bg-main);
   color: #24332a;
 }
 
