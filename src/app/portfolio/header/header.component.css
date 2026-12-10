@@ -136,14 +136,15 @@
 .intro-role { margin: 0 0 .9rem; color: #745953; font: italic 1.1rem/1.4 Georgia, serif; }
 
 .intro h1 {
-  max-width: 16ch;
+  max-width: 20ch;
   margin: 0 auto;
   color: var(--hero-rose);
-  font: 400 clamp(2.6rem, 5.1vw, 4.8rem)/1 Georgia, serif;
-  letter-spacing: -.055em;
+  font: italic 500 clamp(2.5rem, 4.8vw, 4.3rem)/1.08 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -.025em;
+  text-wrap: balance;
 }
 
-.intro h1 em { color: #713e56; }
+.intro h1 em { display: block; color: #713e56; font-style: inherit; }
 .intro-description { max-width: 42ch; margin: 1.2rem auto 0; line-height: 1.6; }
 .intro-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem 1.5rem; margin: 1.6rem 0 0; }
 .intro-facts dt { color: #795c55; font: .72rem/1.5 monospace; }
