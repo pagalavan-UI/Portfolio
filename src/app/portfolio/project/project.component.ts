@@ -6,6 +6,7 @@ import { Component } from '@angular/core';
   styleUrls: ['./project.component.css']
 })
 export class ProjectComponent {
+  readonly showProjectActions = false;
   selectedProject: string | null = null;
 
   openProjectModal(projectId: string = 'shoerack'): void {

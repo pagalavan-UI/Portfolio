@@ -14,7 +14,7 @@
           <h3>Shoe Rack</h3>
           <p>A footwear storefront with multi-attribute product filters and a reactive shopping cart.</p>
           <p class="work-stack">Angular · TypeScript · RxJS</p>
-          <div class="work-actions">
+          <div class="work-actions" *ngIf="showProjectActions">
             <button type="button" class="work-button" (click)="openProjectModal('shoerack')">View architecture <span aria-hidden="true">→</span></button>
             <a class="work-button" href="https://shoe-rack-nu.vercel.app/" target="_blank" rel="noopener noreferrer">Live app <span aria-hidden="true">↗</span></a>
           </div>
@@ -29,7 +29,7 @@
           <p class="work-category">Business automation · Web</p>
           <h3>Smart Deal Zone</h3>
           <p>A business platform for managing inventory, product categories, payments, and orders.</p>
-          <div class="work-actions">
+          <div class="work-actions" *ngIf="showProjectActions">
             <a class="work-button" routerLink="/portfolio/smartdeal">View project <span aria-hidden="true">→</span></a>
           </div>
         </div>
@@ -43,7 +43,7 @@
           <p class="work-category">Business automation · Mobile</p>
           <h3>Business Automation Mobile</h3>
           <p>Brings product browsing, secure payments, and order tracking into a mobile workflow.</p>
-          <div class="work-actions">
+          <div class="work-actions" *ngIf="showProjectActions">
             <a class="work-button" routerLink="/portfolio/mobile">View mobile project <span aria-hidden="true">→</span></a>
           </div>
         </div>
