@@ -11,7 +11,7 @@ export class HeaderComponent {
     { source: 'assets/hero-ooty-3479.mp4', poster: 'assets/hero-ooty-3479.webp' }
   ];
 
-  activePath = 'life';
+  activePath = 'home';
 
   @HostListener('window:scroll')
   updateActivePath(): void {
@@ -24,14 +24,18 @@ export class HeaderComponent {
     const paths = [
       { id: 'stack', name: 'skills' },
       { id: 'about', name: 'life' },
-      { id: 'work', name: 'work' },
-      { id: 'home', name: 'life' }
+      { id: 'work', name: 'work' }
     ];
-    this.activePath = paths.find(path => (document.getElementById(path.id)?.getBoundingClientRect().top ?? Infinity) <= 160)?.name ?? 'life';
+    this.activePath = paths.find(path => (document.getElementById(path.id)?.getBoundingClientRect().top ?? Infinity) <= 160)?.name ?? 'home';
   }
 
-  scrollToSection(id: string): void {
+  scrollToSection(id: string, dock: HTMLElement): void {
+    const section = document.getElementById(id);
+    if (!section) return;
+
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    const dockBottom = dock.getBoundingClientRect().bottom;
+    const target = section.getBoundingClientRect().top + window.scrollY - dockBottom - 16;
+    window.scrollTo({ top: target, behavior: reduceMotion ? 'auto' : 'smooth' });
   }
 }

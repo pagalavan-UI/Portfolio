@@ -1,15 +1,17 @@
 <div class="portfolio-site">
+  <nav #dock class="path-dock" aria-label="Quick navigation">
+    <button type="button" [attr.aria-current]="activePath === 'home' ? 'location' : null" (click)="scrollToSection('home', dock)">Home</button>
+    <button type="button" [attr.aria-current]="activePath === 'work' ? 'location' : null" (click)="scrollToSection('work', dock)">The Work</button>
+    <button type="button" [attr.aria-current]="activePath === 'life' ? 'location' : null" (click)="scrollToSection('about', dock)">The Life</button>
+    <button type="button" [attr.aria-current]="activePath === 'skills' ? 'location' : null" (click)="scrollToSection('stack', dock)">The Skills</button>
+    <button type="button" [attr.aria-current]="activePath === 'info' ? 'location' : null" (click)="scrollToSection('contact', dock)">The Info</button>
+    <button type="button" class="music-toggle" aria-label="Music" [attr.aria-pressed]="about.musicPlaying" (click)="about.toggleMusic()">
+      <span aria-hidden="true">♫</span>
+    </button>
+  </nav>
   <main id="main-content">
     <section id="home" class="portfolio-intro" aria-labelledby="intro">
-      <nav class="path-dock" aria-label="Quick navigation">
-        <button type="button" [attr.aria-current]="activePath === 'life' ? 'location' : null" (click)="scrollToSection('about')">The Life</button>
-        <button type="button" [attr.aria-current]="activePath === 'work' ? 'location' : null" (click)="scrollToSection('work')">The Work</button>
-        <button type="button" [attr.aria-current]="activePath === 'skills' ? 'location' : null" (click)="scrollToSection('stack')">The Skills</button>
-        <button type="button" [attr.aria-current]="activePath === 'info' ? 'location' : null" (click)="scrollToSection('contact')">The Info</button>
-        <button type="button" class="music-toggle" aria-label="Music" [attr.aria-pressed]="about.musicPlaying" (click)="about.toggleMusic()">
-          <span aria-hidden="true">♫</span>
-        </button>
-      </nav>
+      <div class="path-dock-space" aria-hidden="true"></div>
       <div class="intro-stickers" aria-hidden="true">
         <img class="intro-sticker sticker-ash" src="assets/hero-stickers/ash-sticker.png" alt="" decoding="async">
         <img class="intro-sticker sticker-shin-chan" src="assets/hero-stickers/shin-chan-sticker.png" alt="" decoding="async">
